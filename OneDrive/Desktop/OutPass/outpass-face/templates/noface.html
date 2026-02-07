@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Face Recognized</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        #header {
+            background-color: #a52a2a;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo img {
+            width: 100px;
+            height: 100px;
+            margin-left: -59%;
+            margin-top: -80px;
+        }
+
+        #content {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        h1 {
+            color: #a52a2a;
+        }
+
+        p {
+            color: #008cba;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #1ABC9C;
+            color: white;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #footer {
+            background-color: #a52a2a;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header">
+        <h2>MallaReddy University</h2>
+        <h2>Facial Recognition Outpass Management System</h2>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='download.png') }}" alt="Logo">
+        </div>
+    </div>
+
+    <div id="content">
+        <h1>No Face is Recognized</h1>
+        <p>Please stand properly in front of the camera and try again.</p>
+        <button onclick="retryScan()">Try Again</button>
+    </div>
+
+    <div id="footer">
+        © 2026
+    </div>
+
+    <script>
+        function retryScan() {
+            alert("No face detected. Redirecting to scan page...");
+            window.location.href = "/";
+        }
+    </script>
+
+</body>
+</html>

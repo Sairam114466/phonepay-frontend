@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Outpass</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        #header {
+            background-color: #a52a2a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo img {
+            width: 90px;
+            height: 90px;
+            position: absolute;
+            left: 20px;
+            top: 15px;
+        }
+
+        #content {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        #studentDetails {
+            display: inline-block;
+            text-align: left;
+            padding: 20px;
+            border: 1px solid #000;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            width: 60%;
+        }
+
+        h3 {
+            color: #a52a2a;
+        }
+
+        h4, p {
+            color: #008cba;
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 70%;
+            height: 80px;
+        }
+
+        input[type="submit"] {
+            background-color: #1ABC9C;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        #footer {
+            background-color: #a52a2a;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .error {
+            color: red;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="header">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='download.png') }}" alt="Logo">
+    </div>
+    <h2>MallaReddy University</h2>
+    <h2>Facial Recognition Outpass Management System</h2>
+</div>
+
+<div id="content">
+
+{% if details %}
+    <!-- ✅ STUDENT FOUND -->
+    <div id="studentDetails">
+        <center>
+            <h3>Student Details</h3>
+
+            <img src="{{ url_for('static', filename='img/' ~ details.id ~ '.jpg') }}"
+                 width="200" height="200" style="border:1px solid black">
+
+            <h4>{{ details.name }}</h4>
+            <p>ID: {{ details.id }}</p>
+            <p>Branch: {{ details.branch }}</p>
+            <p>Year: {{ details.year }}</p>
+        </center>
+
+        <form action="/detail" method="POST">
+            <center>
+                <p>Reason:</p>
+                <textarea name="reason" placeholder="Enter reason for outpass" required></textarea>
+            </center>
+
+            <!-- Hidden Fields -->
+            <input type="hidden" name="id" value="{{ details.id }}">
+            <input type="hidden" name="name" value="{{ details.name }}">
+            <input type="hidden" name="branch" value="{{ details.branch }}">
+            <input type="hidden" name="year" value="{{ details.year }}">
+
+            <br>
+            <center>
+                <input type="submit" value="Confirm Outpass">
+            </center>
+        </form>
+    </div>
+
+{% else %}
+    <!-- ❌ NO STUDENT FOUND -->
+    <div class="error">
+        No Student Data Found / No Face Recognized
+    </div>
+{% endif %}
+
+</div>
+
+<div id="footer">
+    © 2026 MallaReddy University
+</div>
+
+</body>
+</html>
